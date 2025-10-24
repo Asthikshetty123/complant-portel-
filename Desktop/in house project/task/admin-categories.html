@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories - Sensokart Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Sensokart Admin</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="admin.html">Dashboard</a></li>
+                    <li><a href="admin-categories.html" class="active">Categories</a></li>
+                    <li><a href="admin-products.html">Products</a></li>
+                    <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    <li><a href="admin-contact.html">Contact Messages</a></li>
+                    <li><a href="admin-pages.html">Manage Pages</a></li>
+                </ul>
+            </nav>
+            <div class="admin-info">
+                <span>Admin User</span>
+                <a href="index.html" class="btn secondary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories Management Section -->
+    <section class="admin-categories">
+        <div class="container">
+            <div class="admin-header">
+                <h1>Manage Categories</h1>
+                <button class="btn primary" onclick="openCategoryModal()"><i class="fas fa-plus"></i> Add New Category</button>
+            </div>
+            
+            <div class="admin-content">
+                <div class="categories-list">
+                    <h2>Existing Categories</h2>
+                    <div class="category-items">
+                        <div class="category-item">
+                            <div class="category-info">
+                                <h3>Pressure Measurement</h3>
+                                <p>Devices for measuring pressure in various applications</p>
+                            </div>
+                            <div class="category-actions">
+                                <button class="btn small" onclick="editCategory('Pressure Measurement')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deleteCategory('Pressure Measurement')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="category-item">
+                            <div class="category-info">
+                                <h3>Temperature Sensors</h3>
+                                <p>Sensors for accurate temperature measurement</p>
+                            </div>
+                            <div class="category-actions">
+                                <button class="btn small" onclick="editCategory('Temperature Sensors')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deleteCategory('Temperature Sensors')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="category-item">
+                            <div class="category-info">
+                                <h3>Humidity Meters</h3>
+                                <p>Humidity measurement and monitoring devices</p>
+                            </div>
+                            <div class="category-actions">
+                                <button class="btn small" onclick="editCategory('Humidity Meters')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deleteCategory('Humidity Meters')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="category-item">
+                            <div class="category-info">
+                                <h3>Calibration Tools</h3>
+                                <p>Tools for calibrating measurement instruments</p>
+                            </div>
+                            <div class="category-actions">
+                                <button class="btn small" onclick="editCategory('Calibration Tools')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deleteCategory('Calibration Tools')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subcategories-list">
+                    <h2>Subcategories</h2>
+                    <div class="subcategory-items">
+                        <div class="subcategory-item">
+                            <div class="subcategory-info">
+                                <h3>Digital Gauges</h3>
+                                <p>Subcategory of Pressure Measurement</p>
+                            </div>
+                            <div class="subcategory-actions">
+                                <button class="btn small" onclick="editSubcategory('Digital Gauges')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deleteSubcategory('Digital Gauges')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="subcategory-item">
+                            <div class="subcategory-info">
+                                <h3>Analog Gauges</h3>
+                                <p>Subcategory of Pressure Measurement</p>
+                            </div>
+                            <div class="subcategory-actions">
+                                <button class="btn small" onclick="editSubcategory('Analog Gauges')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deleteSubcategory('Analog Gauges')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Modal -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Category</h2>
+                <span class="close" onclick="closeCategoryModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="categoryForm">
+                    <div class="form-group">
+                        <label for="categoryName">Category Name</label>
+                        <input type="text" id="categoryName" name="categoryName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="categoryDescription">Description</label>
+                        <textarea id="categoryDescription" name="categoryDescription" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="parentCategory">Parent Category (for subcategories)</label>
+                        <select id="parentCategory" name="parentCategory">
+                            <option value="">None (Main Category)</option>
+                            <option value="pressure">Pressure Measurement</option>
+                            <option value="temperature">Temperature Sensors</option>
+                            <option value="humidity">Humidity Meters</option>
+                            <option value="calibration">Calibration Tools</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn secondary" onclick="closeCategoryModal()">Cancel</button>
+                        <button type="button" class="btn primary" onclick="saveCategory()">Save Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensokart Admin</h3>
+                    <p>Admin panel for managing the ecommerce platform</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="admin.html">Dashboard</a></li>
+                        <li><a href="admin-categories.html">Categories</a></li>
+                        <li><a href="admin-products.html">Products</a></li>
+                        <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensokart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Modal functions
+        function openCategoryModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Category';
+            document.getElementById('categoryForm').reset();
+            document.getElementById('categoryModal').style.display = 'block';
+        }
+        
+        function closeCategoryModal() {
+            document.getElementById('categoryModal').style.display = 'none';
+        }
+        
+        function saveCategory() {
+            const categoryName = document.getElementById('categoryName').value;
+            if (!categoryName) {
+                alert('Please enter a category name');
+                return;
+            }
+            
+            // In a real implementation, this would save to a database
+            alert(`Category "${categoryName}" saved successfully!`);
+            closeCategoryModal();
+        }
+        
+        function editCategory(categoryName) {
+            document.getElementById('modalTitle').textContent = `Edit Category: ${categoryName}`;
+            document.getElementById('categoryName').value = categoryName;
+            document.getElementById('categoryModal').style.display = 'block';
+        }
+        
+        function deleteCategory(categoryName) {
+            if (confirm(`Are you sure you want to delete the category "${categoryName}"?`)) {
+                // In a real implementation, this would delete from a database
+                alert(`Category "${categoryName}" deleted successfully!`);
+            }
+        }
+        
+        function editSubcategory(subcategoryName) {
+            document.getElementById('modalTitle').textContent = `Edit Subcategory: ${subcategoryName}`;
+            document.getElementById('categoryName').value = subcategoryName;
+            document.getElementById('categoryModal').style.display = 'block';
+        }
+        
+        function deleteSubcategory(subcategoryName) {
+            if (confirm(`Are you sure you want to delete the subcategory "${subcategoryName}"?`)) {
+                // In a real implementation, this would delete from a database
+                alert(`Subcategory "${subcategoryName}" deleted successfully!`);
+            }
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('categoryModal');
+            if (event.target == modal) {
+                closeCategoryModal();
+            }
+        }
+    </script>
+</body>
+</html>

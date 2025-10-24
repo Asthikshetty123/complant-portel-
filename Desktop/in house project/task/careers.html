@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Sensokart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Sensokart</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="careers.html" class="active">Careers</a></li>
+                    <li><a href="policies.html">Policies</a></li>
+                </ul>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="Search products...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Careers Section -->
+    <section class="careers-page">
+        <div class="container">
+            <h1>Grow Your Career with Sensokart</h1>
+            <div class="careers-content">
+                <p>We are always looking for motivated and skilled individuals to join our team.</p>
+                
+                <div class="why-work">
+                    <h2>Why Work With Us</h2>
+                    <div class="benefits">
+                        <div class="benefit">
+                            <i class="fas fa-heart"></i>
+                            <h3>Supportive Environment</h3>
+                            <p>Learning-focused culture that encourages professional growth</p>
+                        </div>
+                        <div class="benefit">
+                            <i class="fas fa-rupee-sign"></i>
+                            <h3>Competitive Compensation</h3>
+                            <p>Attractive salary packages with performance incentives</p>
+                        </div>
+                        <div class="benefit">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>Training & Development</h3>
+                            <p>Ongoing training programs and skill development opportunities</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="openings">
+                    <h2>Current Openings</h2>
+                    <div class="job-listings">
+                        <div class="job-card">
+                            <h3>Sales & Technical Specialist</h3>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Mumbai</p>
+                            <p class="type"><i class="fas fa-briefcase"></i> Full-time</p>
+                            <div class="job-description">
+                                <p>Responsible for sales and providing technical support for our measurement instruments.</p>
+                                <ul>
+                                    <li>Bachelor's degree in Engineering or Science</li>
+                                    <li>2+ years of experience in instrumentation sales</li>
+                                    <li>Good communication and presentation skills</li>
+                                </ul>
+                            </div>
+                            <button class="btn primary" onclick="applyForJob('Sales & Technical Specialist')">Apply Now</button>
+                        </div>
+                        
+                        <div class="job-card">
+                            <h3>Customer Support Engineer</h3>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Remote/Mumbai</p>
+                            <p class="type"><i class="fas fa-briefcase"></i> Full-time</p>
+                            <div class="job-description">
+                                <p>Provide technical assistance and support to customers using our products.</p>
+                                <ul>
+                                    <li>Diploma/Bachelor's in Electronics/Instrumentation</li>
+                                    <li>1+ years of customer service experience</li>
+                                    <li>Knowledge of measurement instruments preferred</li>
+                                </ul>
+                            </div>
+                            <button class="btn primary" onclick="applyForJob('Customer Support Engineer')">Apply Now</button>
+                        </div>
+                        
+                        <div class="job-card">
+                            <h3>Logistics & Warehouse Associate</h3>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Mumbai</p>
+                            <p class="type"><i class="fas fa-briefcase"></i> Full-time</p>
+                            <div class="job-description">
+                                <p>Manage inventory, packaging, and shipping of products to customers.</p>
+                                <ul>
+                                    <li>Minimum 12th pass</li>
+                                    <li>Experience in warehouse operations preferred</li>
+                                    <li>Attention to detail and organizational skills</li>
+                                </ul>
+                            </div>
+                            <button class="btn primary" onclick="applyForJob('Logistics & Warehouse Associate')">Apply Now</button>
+                        </div>
+                        
+                        <div class="job-card">
+                            <h3>Quality Assurance / Calibration Technician</h3>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Mumbai</p>
+                            <p class="type"><i class="fas fa-briefcase"></i> Full-time</p>
+                            <div class="job-description">
+                                <p>Perform calibration and quality checks on measurement instruments.</p>
+                                <ul>
+                                    <li>Diploma in Electronics/Instrumentation</li>
+                                    <li>Certificate in calibration techniques preferred</li>
+                                    <li>Attention to precision and accuracy</li>
+                                </ul>
+                            </div>
+                            <button class="btn primary" onclick="applyForJob('Quality Assurance / Calibration Technician')">Apply Now</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="application-info">
+                    <h2>How to Apply</h2>
+                    <p>Send your resume to <strong>careers@sensokart.com</strong> with the job role in the subject line.</p>
+                    <p>Please include:</p>
+                    <ul>
+                        <li>Your updated resume</li>
+                        <li>Cover letter explaining your interest in the position</li>
+                        <li>Any relevant certifications</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensokart</h3>
+                    <p>Precision measurement and testing solutions for all your industrial needs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="categories.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Policies</h3>
+                    <ul>
+                        <li><a href="policies.html#privacy">Privacy Policy</a></li>
+                        <li><a href="policies.html#refund">Refund Policy</a></li>
+                        <li><a href="policies.html#terms">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-envelope"></i> info@sensokart.com</p>
+                    <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Mumbai, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensokart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function applyForJob(jobTitle) {
+            const email = 'careers@sensokart.com';
+            const subject = encodeURIComponent(`Application for ${jobTitle}`);
+            const body = encodeURIComponent(`Dear Hiring Manager,
+
+I am writing to apply for the position of ${jobTitle} at Sensokart.
+
+Please find my resume attached.
+
+Best regards,
+[Your Name]`);
+            
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>

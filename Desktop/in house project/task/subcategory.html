@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Sensokart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Sensokart</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="policies.html">Policies</a></li>
+                </ul>
+            </nav>
+            <div class="search-bar">
+                <input type="text" placeholder="Search products...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> > 
+            <a href="categories.html">Categories</a> > 
+            <span>Pressure Measurement</span>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-page">
+        <div class="container">
+            <h1>Pressure Measurement Instruments</h1>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="sort">Sort by:</label>
+                    <select id="sort">
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Popularity</option>
+                        <option>Newest First</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="brand">Brand:</label>
+                    <select id="brand">
+                        <option>All Brands</option>
+                        <option>Brand A</option>
+                        <option>Brand B</option>
+                        <option>Brand C</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://placehold.co/300x300" alt="Digital Pressure Gauge">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="shareProduct('Digital Pressure Gauge')">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Digital Pressure Gauge</h3>
+                        <p class="product-brand">Brand: TechMeasure</p>
+                        <p class="product-desc">High accuracy digital pressure gauge with LCD display and multiple units.</p>
+                        <div class="product-price">₹12,500</div>
+                        <div class="product-quantity">
+                            <button class="qty-btn" onclick="updateQuantity(1, -1)">-</button>
+                            <span class="quantity-value" id="quantity-1">1</span>
+                            <button class="qty-btn" onclick="updateQuantity(1, 1)">+</button>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="btn secondary" onclick="enquiryProduct('Digital Pressure Gauge')">
+                                <i class="fas fa-envelope"></i> Enquire
+                            </button>
+                            <button class="btn primary" onclick="addToCart()">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://placehold.co/300x300" alt="Differential Pressure Transmitter">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="shareProduct('Differential Pressure Transmitter')">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Differential Pressure Transmitter</h3>
+                        <p class="product-brand">Brand: PrecisionTech</p>
+                        <p class="product-desc">Industrial differential pressure transmitter with 4-20mA output.</p>
+                        <div class="product-price">₹28,900</div>
+                        <div class="product-quantity">
+                            <button class="qty-btn" onclick="updateQuantity(2, -1)">-</button>
+                            <span class="quantity-value" id="quantity-2">1</span>
+                            <button class="qty-btn" onclick="updateQuantity(2, 1)">+</button>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="btn secondary" onclick="enquiryProduct('Differential Pressure Transmitter')">
+                                <i class="fas fa-envelope"></i> Enquire
+                            </button>
+                            <button class="btn primary" onclick="addToCart()">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://placehold.co/300x300" alt="Wireless Pressure Sensor">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="shareProduct('Wireless Pressure Sensor')">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Wireless Pressure Sensor</h3>
+                        <p class="product-brand">Brand: SmartSense</p>
+                        <p class="product-desc">Bluetooth-enabled pressure sensor with mobile app connectivity.</p>
+                        <div class="product-price">₹18,750</div>
+                        <div class="product-quantity">
+                            <button class="qty-btn" onclick="updateQuantity(3, -1)">-</button>
+                            <span class="quantity-value" id="quantity-3">1</span>
+                            <button class="qty-btn" onclick="updateQuantity(3, 1)">+</button>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="btn secondary" onclick="enquiryProduct('Wireless Pressure Sensor')">
+                                <i class="fas fa-envelope"></i> Enquire
+                            </button>
+                            <button class="btn primary" onclick="addToCart()">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://placehold.co/300x300" alt="Hydraulic Pressure Tester">
+                        <div class="product-actions">
+                            <button class="action-btn" onclick="shareProduct('Hydraulic Pressure Tester')">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Hydraulic Pressure Tester</h3>
+                        <p class="product-brand">Brand: FluidMaster</p>
+                        <p class="product-desc">Heavy-duty hydraulic pressure tester for industrial applications.</p>
+                        <div class="product-price">₹45,600</div>
+                        <div class="product-quantity">
+                            <button class="qty-btn" onclick="updateQuantity(4, -1)">-</button>
+                            <span class="quantity-value" id="quantity-4">1</span>
+                            <button class="qty-btn" onclick="updateQuantity(4, 1)">+</button>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="btn secondary" onclick="enquiryProduct('Hydraulic Pressure Tester')">
+                                <i class="fas fa-envelope"></i> Enquire
+                            </button>
+                            <button class="btn primary" onclick="addToCart()">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensokart</h3>
+                    <p>Precision measurement and testing solutions for all your industrial needs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="categories.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Policies</h3>
+                    <ul>
+                        <li><a href="policies.html#privacy">Privacy Policy</a></li>
+                        <li><a href="policies.html#refund">Refund Policy</a></li>
+                        <li><a href="policies.html#terms">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-envelope"></i> info@sensokart.com</p>
+                    <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Mumbai, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensokart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Product filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sort filter
+            document.getElementById('sort').addEventListener('change', function() {
+                showNotification('Products sorted by: ' + this.value, 'success');
+            });
+            
+            // Brand filter
+            document.getElementById('brand').addEventListener('change', function() {
+                showNotification('Filtering by brand: ' + this.value, 'success');
+            });
+            
+            // Add to cart functionality with Google Analytics tracking
+            const addToCartButtons = document.querySelectorAll('.btn.primary');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productName = this.closest('.product-info').querySelector('h3').textContent;
+                    gtag('event', 'add_to_cart', {
+                        'event_category': 'Ecommerce',
+                        'event_label': productName
+                    });
+                });
+            });
+            
+            // Enquiry functionality with Google Analytics tracking
+            const enquiryButtons = document.querySelectorAll('.btn.secondary');
+            enquiryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productName = this.closest('.product-info').querySelector('h3').textContent;
+                    gtag('event', 'enquiry', {
+                        'event_category': 'Engagement',
+                        'event_label': productName
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

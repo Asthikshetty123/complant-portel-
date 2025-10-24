@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products - Sensokart Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Sensokart Admin</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="admin.html">Dashboard</a></li>
+                    <li><a href="admin-categories.html">Categories</a></li>
+                    <li><a href="admin-products.html" class="active">Products</a></li>
+                    <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    <li><a href="admin-contact.html">Contact Messages</a></li>
+                    <li><a href="admin-pages.html">Manage Pages</a></li>
+                </ul>
+            </nav>
+            <div class="admin-info">
+                <span>Admin User</span>
+                <a href="index.html" class="btn secondary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Management Section -->
+    <section class="admin-products">
+        <div class="container">
+            <div class="admin-header">
+                <h1>Manage Products</h1>
+                <button class="btn primary" onclick="openProductModal()"><i class="fas fa-plus"></i> Add New Product</button>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category:</label>
+                    <select id="categoryFilter">
+                        <option>All Categories</option>
+                        <option>Pressure Measurement</option>
+                        <option>Temperature Sensors</option>
+                        <option>Humidity Meters</option>
+                        <option>Calibration Tools</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="brandFilter">Brand:</label>
+                    <select id="brandFilter">
+                        <option>All Brands</option>
+                        <option>TechMeasure</option>
+                        <option>PrecisionTech</option>
+                        <option>SmartSense</option>
+                        <option>FluidMaster</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <input type="text" placeholder="Search products..." id="productSearch">
+                    <button class="btn secondary"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            
+            <div class="admin-content">
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Brand</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="product-info-table">
+                                        <img src="https://placehold.co/50x50" alt="Digital Pressure Gauge">
+                                        <div>
+                                            <div>Digital Pressure Gauge</div>
+                                            <small>ID: PRD001</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Pressure Measurement</td>
+                                <td>TechMeasure</td>
+                                <td>₹12,500</td>
+                                <td><span class="status processed">Active</span></td>
+                                <td>
+                                    <button class="btn small" onclick="editProduct('Digital Pressure Gauge')"><i class="fas fa-edit"></i></button>
+                                    <button class="btn small secondary" onclick="deleteProduct('Digital Pressure Gauge')"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>
+                                    <div class="product-info-table">
+                                        <img src="https://placehold.co/50x50" alt="Differential Pressure Transmitter">
+                                        <div>
+                                            <div>Differential Pressure Transmitter</div>
+                                            <small>ID: PRD002</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Pressure Measurement</td>
+                                <td>PrecisionTech</td>
+                                <td>₹28,900</td>
+                                <td><span class="status processed">Active</span></td>
+                                <td>
+                                    <button class="btn small" onclick="editProduct('Differential Pressure Transmitter')"><i class="fas fa-edit"></i></button>
+                                    <button class="btn small secondary" onclick="deleteProduct('Differential Pressure Transmitter')"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>
+                                    <div class="product-info-table">
+                                        <img src="https://placehold.co/50x50" alt="Wireless Pressure Sensor">
+                                        <div>
+                                            <div>Wireless Pressure Sensor</div>
+                                            <small>ID: PRD003</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Pressure Measurement</td>
+                                <td>SmartSense</td>
+                                <td>₹18,750</td>
+                                <td><span class="status pending">Inactive</span></td>
+                                <td>
+                                    <button class="btn small" onclick="editProduct('Wireless Pressure Sensor')"><i class="fas fa-edit"></i></button>
+                                    <button class="btn small secondary" onclick="deleteProduct('Wireless Pressure Sensor')"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>
+                                    <div class="product-info-table">
+                                        <img src="https://placehold.co/50x50" alt="Hydraulic Pressure Tester">
+                                        <div>
+                                            <div>Hydraulic Pressure Tester</div>
+                                            <small>ID: PRD004</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Pressure Measurement</td>
+                                <td>FluidMaster</td>
+                                <td>₹45,600</td>
+                                <td><span class="status processed">Active</span></td>
+                                <td>
+                                    <button class="btn small" onclick="editProduct('Hydraulic Pressure Tester')"><i class="fas fa-edit"></i></button>
+                                    <button class="btn small secondary" onclick="deleteProduct('Hydraulic Pressure Tester')"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productModalTitle">Add New Product</h2>
+                <span class="close" onclick="closeProductModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Product Name</label>
+                            <input type="text" id="productName" name="productName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productSKU">SKU</label>
+                            <input type="text" id="productSKU" name="productSKU" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productCategory">Category</label>
+                            <select id="productCategory" name="productCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="pressure">Pressure Measurement</option>
+                                <option value="temperature">Temperature Sensors</option>
+                                <option value="humidity">Humidity Meters</option>
+                                <option value="calibration">Calibration Tools</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productBrand">Brand</label>
+                            <select id="productBrand" name="productBrand" required>
+                                <option value="">Select Brand</option>
+                                <option value="techmeasure">TechMeasure</option>
+                                <option value="precisiontech">PrecisionTech</option>
+                                <option value="smartsense">SmartSense</option>
+                                <option value="fluidmaster">FluidMaster</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Price (₹)</label>
+                            <input type="number" id="productPrice" name="productPrice" min="0" step="0.01" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productStatus">Status</label>
+                            <select id="productStatus" name="productStatus">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productImage">Product Image</label>
+                        <input type="file" id="productImage" name="productImage">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" name="productDescription" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productSpecifications">Specifications</label>
+                        <textarea id="productSpecifications" name="productSpecifications" rows="4" placeholder="Enter specifications, one per line"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn secondary" onclick="closeProductModal()">Cancel</button>
+                        <button type="button" class="btn primary" onclick="saveProduct()">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensokart Admin</h3>
+                    <p>Admin panel for managing the ecommerce platform</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="admin.html">Dashboard</a></li>
+                        <li><a href="admin-categories.html">Categories</a></li>
+                        <li><a href="admin-products.html">Products</a></li>
+                        <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensokart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Modal functions
+        function openProductModal() {
+            document.getElementById('productModalTitle').textContent = 'Add New Product';
+            document.getElementById('productForm').reset();
+            document.getElementById('productModal').style.display = 'block';
+        }
+        
+        function closeProductModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+        
+        function saveProduct() {
+            const productName = document.getElementById('productName').value;
+            if (!productName) {
+                alert('Please enter a product name');
+                return;
+            }
+            
+            // In a real implementation, this would save to a database
+            alert(`Product "${productName}" saved successfully!`);
+            closeProductModal();
+        }
+        
+        function editProduct(productName) {
+            document.getElementById('productModalTitle').textContent = `Edit Product: ${productName}`;
+            document.getElementById('productName').value = productName;
+            document.getElementById('productModal').style.display = 'block';
+        }
+        
+        function deleteProduct(productName) {
+            if (confirm(`Are you sure you want to delete the product "${productName}"?`)) {
+                // In a real implementation, this would delete from a database
+                alert(`Product "${productName}" deleted successfully!`);
+            }
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeProductModal();
+            }
+        }
+    </script>
+</body>
+</html>

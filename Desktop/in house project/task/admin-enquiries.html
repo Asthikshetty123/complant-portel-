@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Enquiries - Sensokart Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Sensokart Admin</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="admin.html">Dashboard</a></li>
+                    <li><a href="admin-categories.html">Categories</a></li>
+                    <li><a href="admin-products.html">Products</a></li>
+                    <li><a href="admin-enquiries.html" class="active">Enquiries</a></li>
+                    <li><a href="admin-contact.html">Contact Messages</a></li>
+                    <li><a href="admin-pages.html">Manage Pages</a></li>
+                </ul>
+            </nav>
+            <div class="admin-info">
+                <span>Admin User</span>
+                <a href="index.html" class="btn secondary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Enquiries Management Section -->
+    <section class="admin-enquiries">
+        <div class="container">
+            <div class="admin-header">
+                <h1>Manage Product Enquiries</h1>
+                <div class="actions">
+                    <button class="btn secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="statusFilter">Status:</label>
+                    <select id="statusFilter">
+                        <option>All Statuses</option>
+                        <option>Pending</option>
+                        <option>Processed</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="dateFilter">Date Range:</label>
+                    <select id="dateFilter">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 90 Days</option>
+                        <option>All Time</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <input type="text" placeholder="Search enquiries..." id="enquirySearch">
+                    <button class="btn secondary"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            
+            <div class="admin-content">
+                <div class="enquiries-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Contact</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2025-10-20<br><small>10:30 AM</small></td>
+                                <td>
+                                    <div class="customer-info">
+                                        <div>Rajesh Kumar</div>
+                                        <small>rajesh@example.com</small>
+                                    </div>
+                                </td>
+                                <td>Digital Pressure Gauge</td>
+                                <td>2</td>
+                                <td>
+                                    <div class="contact-methods">
+                                        <a href="https://wa.me/919876543210" target="_blank" class="contact-link">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </a>
+                                        <a href="mailto:rajesh@example.com" class="contact-link">
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="btn small" onclick="viewEnquiry(1)"><i class="fas fa-eye"></i></button>
+                                    <button class="btn small secondary" onclick="updateEnquiryStatus(1, 'processed')"><i class="fas fa-check"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>2025-10-19<br><small>2:15 PM</small></td>
+                                <td>
+                                    <div class="customer-info">
+                                        <div>Priya Sharma</div>
+                                        <small>priya@example.com</small>
+                                    </div>
+                                </td>
+                                <td>Wireless Temperature Sensor</td>
+                                <td>5</td>
+                                <td>
+                                    <div class="contact-methods">
+                                        <a href="https://wa.me/919876543210" target="_blank" class="contact-link">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </a>
+                                        <a href="mailto:priya@example.com" class="contact-link">
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                                <td><span class="status processed">Processed</span></td>
+                                <td>
+                                    <button class="btn small" onclick="viewEnquiry(2)"><i class="fas fa-eye"></i></button>
+                                    <button class="btn small secondary" onclick="updateEnquiryStatus(2, 'completed')"><i class="fas fa-check-double"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>2025-10-18<br><small>11:45 AM</small></td>
+                                <td>
+                                    <div class="customer-info">
+                                        <div>Amit Patel</div>
+                                        <small>amit@example.com</small>
+                                    </div>
+                                </td>
+                                <td>Hydraulic Pressure Tester</td>
+                                <td>1</td>
+                                <td>
+                                    <div class="contact-methods">
+                                        <a href="https://wa.me/919876543210" target="_blank" class="contact-link">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </a>
+                                        <a href="mailto:amit@example.com" class="contact-link">
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="btn small" onclick="viewEnquiry(3)"><i class="fas fa-eye"></i></button>
+                                    <button class="btn small secondary" onclick="updateEnquiryStatus(3, 'processed')"><i class="fas fa-check"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>2025-10-17<br><small>4:20 PM</small></td>
+                                <td>
+                                    <div class="customer-info">
+                                        <div>Sneha Reddy</div>
+                                        <small>sneha@example.com</small>
+                                    </div>
+                                </td>
+                                <td>Calibration Kit</td>
+                                <td>3</td>
+                                <td>
+                                    <div class="contact-methods">
+                                        <a href="https://wa.me/919876543210" target="_blank" class="contact-link">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </a>
+                                        <a href="mailto:sneha@example.com" class="contact-link">
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td>
+                                    <button class="btn small" onclick="viewEnquiry(4)"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enquiry Detail Modal -->
+    <div id="enquiryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Enquiry Details</h2>
+                <span class="close" onclick="closeEnquiryModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="enquiry-details">
+                    <div class="detail-row">
+                        <strong>Date:</strong>
+                        <span>2025-10-20 at 10:30 AM</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Customer:</strong>
+                        <span>Rajesh Kumar</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Email:</strong>
+                        <span>rajesh@example.com</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Phone:</strong>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Product:</strong>
+                        <span>Digital Pressure Gauge</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Quantity:</strong>
+                        <span>2</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Message:</strong>
+                        <span>I'm interested in Digital Pressure Gauges. Please provide more details and quotation for 2 units.</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Status:</strong>
+                        <span class="status pending">Pending</span>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn secondary" onclick="closeEnquiryModal()">Close</button>
+                    <button class="btn primary" onclick="updateEnquiryStatus(1, 'processed')">Mark as Processed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensokart Admin</h3>
+                    <p>Admin panel for managing the ecommerce platform</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="admin.html">Dashboard</a></li>
+                        <li><a href="admin-categories.html">Categories</a></li>
+                        <li><a href="admin-products.html">Products</a></li>
+                        <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensokart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Modal functions
+        function viewEnquiry(enquiryId) {
+            // In a real implementation, this would fetch enquiry details from a database
+            document.getElementById('enquiryModal').style.display = 'block';
+        }
+        
+        function closeEnquiryModal() {
+            document.getElementById('enquiryModal').style.display = 'none';
+        }
+        
+        function updateEnquiryStatus(enquiryId, status) {
+            // In a real implementation, this would update the status in a database
+            alert(`Enquiry status updated to ${status}!`);
+            
+            // If we're viewing the enquiry, close the modal
+            if (document.getElementById('enquiryModal').style.display === 'block') {
+                closeEnquiryModal();
+            }
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('enquiryModal');
+            if (event.target == modal) {
+                closeEnquiryModal();
+            }
+        }
+    </script>
+</body>
+</html>

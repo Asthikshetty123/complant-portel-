@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Pages - Sensokart Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Sensokart Admin</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="admin.html">Dashboard</a></li>
+                    <li><a href="admin-categories.html">Categories</a></li>
+                    <li><a href="admin-products.html">Products</a></li>
+                    <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    <li><a href="admin-contact.html">Contact Messages</a></li>
+                    <li><a href="admin-pages.html" class="active">Manage Pages</a></li>
+                </ul>
+            </nav>
+            <div class="admin-info">
+                <span>Admin User</span>
+                <a href="index.html" class="btn secondary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Management Section -->
+    <section class="admin-pages">
+        <div class="container">
+            <div class="admin-header">
+                <h1>Manage Website Pages</h1>
+                <button class="btn primary" onclick="openPageModal()"><i class="fas fa-plus"></i> Add New Page</button>
+            </div>
+            
+            <div class="admin-content">
+                <div class="pages-list">
+                    <h2>Existing Pages</h2>
+                    <div class="page-items">
+                        <div class="page-item">
+                            <div class="page-info">
+                                <h3>Home</h3>
+                                <p>Main homepage of the website</p>
+                                <small>URL: /index.html</small>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn small" onclick="editPage('Home')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deletePage('Home')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="page-item">
+                            <div class="page-info">
+                                <h3>About Us</h3>
+                                <p>Company information and values</p>
+                                <small>URL: /about.html</small>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn small" onclick="editPage('About Us')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deletePage('About Us')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="page-item">
+                            <div class="page-info">
+                                <h3>Categories</h3>
+                                <p>Product categories listing</p>
+                                <small>URL: /categories.html</small>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn small" onclick="editPage('Categories')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deletePage('Categories')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="page-item">
+                            <div class="page-info">
+                                <h3>Contact Us</h3>
+                                <p>Contact information and form</p>
+                                <small>URL: /contact.html</small>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn small" onclick="editPage('Contact Us')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deletePage('Contact Us')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="page-item">
+                            <div class="page-info">
+                                <h3>Careers</h3>
+                                <p>Job openings and application info</p>
+                                <small>URL: /careers.html</small>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn small" onclick="editPage('Careers')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deletePage('Careers')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="page-item">
+                            <div class="page-info">
+                                <h3>Privacy Policy</h3>
+                                <p>Privacy policy information</p>
+                                <small>URL: /policies.html#privacy</small>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn small" onclick="editPage('Privacy Policy')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deletePage('Privacy Policy')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="page-item">
+                            <div class="page-info">
+                                <h3>Refund & Cancellation Policy</h3>
+                                <p>Refund and cancellation information</p>
+                                <small>URL: /policies.html#refund</small>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn small" onclick="editPage('Refund & Cancellation Policy')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deletePage('Refund & Cancellation Policy')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="page-item">
+                            <div class="page-info">
+                                <h3>Terms and Conditions</h3>
+                                <p>Terms and conditions information</p>
+                                <small>URL: /policies.html#terms</small>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn small" onclick="editPage('Terms and Conditions')"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn small secondary" onclick="deletePage('Terms and Conditions')"><i class="fas fa-trash"></i> Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Modal -->
+    <div id="pageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="pageModalTitle">Add New Page</h2>
+                <span class="close" onclick="closePageModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="pageForm">
+                    <div class="form-group">
+                        <label for="pageTitle">Page Title</label>
+                        <input type="text" id="pageTitle" name="pageTitle" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pageURL">Page URL</label>
+                        <input type="text" id="pageURL" name="pageURL" placeholder="e.g., /about.html" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pageContent">Page Content</label>
+                        <textarea id="pageContent" name="pageContent" rows="10" placeholder="Enter page content in HTML format"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pageMetaDescription">Meta Description</label>
+                        <textarea id="pageMetaDescription" name="pageMetaDescription" rows="3" placeholder="Brief description for SEO"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="pagePublished" name="pagePublished"> Publish Page
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn secondary" onclick="closePageModal()">Cancel</button>
+                        <button type="button" class="btn primary" onclick="savePage()">Save Page</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensokart Admin</h3>
+                    <p>Admin panel for managing the ecommerce platform</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="admin.html">Dashboard</a></li>
+                        <li><a href="admin-categories.html">Categories</a></li>
+                        <li><a href="admin-products.html">Products</a></li>
+                        <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensokart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Modal functions
+        function openPageModal() {
+            document.getElementById('pageModalTitle').textContent = 'Add New Page';
+            document.getElementById('pageForm').reset();
+            document.getElementById('pageModal').style.display = 'block';
+        }
+        
+        function closePageModal() {
+            document.getElementById('pageModal').style.display = 'none';
+        }
+        
+        function savePage() {
+            const pageTitle = document.getElementById('pageTitle').value;
+            if (!pageTitle) {
+                alert('Please enter a page title');
+                return;
+            }
+            
+            // In a real implementation, this would save to a database
+            alert(`Page "${pageTitle}" saved successfully!`);
+            closePageModal();
+        }
+        
+        function editPage(pageTitle) {
+            document.getElementById('pageModalTitle').textContent = `Edit Page: ${pageTitle}`;
+            document.getElementById('pageTitle').value = pageTitle;
+            document.getElementById('pageModal').style.display = 'block';
+        }
+        
+        function deletePage(pageTitle) {
+            if (confirm(`Are you sure you want to delete the page "${pageTitle}"?`)) {
+                // In a real implementation, this would delete from a database
+                alert(`Page "${pageTitle}" deleted successfully!`);
+            }
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('pageModal');
+            if (event.target == modal) {
+                closePageModal();
+            }
+        }
+    </script>
+</body>
+</html>

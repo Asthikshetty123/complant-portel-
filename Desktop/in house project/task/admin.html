@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Sensokart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Sensokart Admin</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="admin.html" class="active">Dashboard</a></li>
+                    <li><a href="admin-categories.html">Categories</a></li>
+                    <li><a href="admin-products.html">Products</a></li>
+                    <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    <li><a href="admin-contact.html">Contact Messages</a></li>
+                    <li><a href="admin-pages.html">Manage Pages</a></li>
+                </ul>
+            </nav>
+            <div class="admin-info">
+                <span>Admin User</span>
+                <a href="index.html" class="btn secondary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="admin-dashboard">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-boxes"></i>
+                    <div class="stat-info">
+                        <h3>142</h3>
+                        <p>Total Products</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-envelope"></i>
+                    <div class="stat-info">
+                        <h3>24</h3>
+                        <p>New Enquiries</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-comments"></i>
+                    <div class="stat-info">
+                        <h3>8</h3>
+                        <p>Contact Messages</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-info">
+                        <h3>1,248</h3>
+                        <p>Total Visitors</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-content">
+                <div class="admin-section">
+                    <h2>Recent Product Enquiries</h2>
+                    <div class="enquiries-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2025-10-20</td>
+                                    <td>Rajesh Kumar</td>
+                                    <td>Digital Pressure Gauge</td>
+                                    <td>2</td>
+                                    <td><span class="status pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn small">View</button>
+                                        <button class="btn small secondary">Mark as Processed</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2025-10-19</td>
+                                    <td>Priya Sharma</td>
+                                    <td>Wireless Temperature Sensor</td>
+                                    <td>5</td>
+                                    <td><span class="status processed">Processed</span></td>
+                                    <td>
+                                        <button class="btn small">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2025-10-18</td>
+                                    <td>Amit Patel</td>
+                                    <td>Hydraulic Pressure Tester</td>
+                                    <td>1</td>
+                                    <td><span class="status pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn small">View</button>
+                                        <button class="btn small secondary">Mark as Processed</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="admin-section">
+                    <h2>Recent Contact Messages</h2>
+                    <div class="messages-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Subject</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2025-10-21</td>
+                                    <td>Vikram Singh</td>
+                                    <td>vikram@example.com</td>
+                                    <td>Product Inquiry</td>
+                                    <td><span class="status pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn small">View</button>
+                                        <button class="btn small secondary">Mark as Responded</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2025-10-20</td>
+                                    <td>Anjali Mehta</td>
+                                    <td>anjali@example.com</td>
+                                    <td>Calibration Services</td>
+                                    <td><span class="status responded">Responded</span></td>
+                                    <td>
+                                        <button class="btn small">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensokart Admin</h3>
+                    <p>Admin panel for managing the ecommerce platform</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="admin.html">Dashboard</a></li>
+                        <li><a href="admin-categories.html">Categories</a></li>
+                        <li><a href="admin-products.html">Products</a></li>
+                        <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensokart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Admin specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add any admin-specific JavaScript here
+            console.log('Admin panel loaded');
+        });
+    </script>
+</body>
+</html>

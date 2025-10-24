@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Contact Messages - Sensokart Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Sensokart Admin</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="admin.html">Dashboard</a></li>
+                    <li><a href="admin-categories.html">Categories</a></li>
+                    <li><a href="admin-products.html">Products</a></li>
+                    <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    <li><a href="admin-contact.html" class="active">Contact Messages</a></li>
+                    <li><a href="admin-pages.html">Manage Pages</a></li>
+                </ul>
+            </nav>
+            <div class="admin-info">
+                <span>Admin User</span>
+                <a href="index.html" class="btn secondary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contact Messages Management Section -->
+    <section class="admin-contact">
+        <div class="container">
+            <div class="admin-header">
+                <h1>Manage Contact Messages</h1>
+                <div class="actions">
+                    <button class="btn secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="statusFilter">Status:</label>
+                    <select id="statusFilter">
+                        <option>All Statuses</option>
+                        <option>Pending</option>
+                        <option>Responded</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="dateFilter">Date Range:</label>
+                    <select id="dateFilter">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 90 Days</option>
+                        <option>All Time</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <input type="text" placeholder="Search messages..." id="messageSearch">
+                    <button class="btn secondary"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            
+            <div class="admin-content">
+                <div class="messages-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2025-10-21<br><small>9:15 AM</small></td>
+                                <td>Vikram Singh</td>
+                                <td>vikram@example.com</td>
+                                <td>Product Inquiry</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="btn small" onclick="viewMessage(1)"><i class="fas fa-eye"></i></button>
+                                    <button class="btn small secondary" onclick="updateMessageStatus(1, 'responded')"><i class="fas fa-reply"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>2025-10-20<br><small>3:30 PM</small></td>
+                                <td>Anjali Mehta</td>
+                                <td>anjali@example.com</td>
+                                <td>Calibration Services</td>
+                                <td><span class="status responded">Responded</span></td>
+                                <td>
+                                    <button class="btn small" onclick="viewMessage(2)"><i class="fas fa-eye"></i></button>
+                                    <button class="btn small secondary" onclick="updateMessageStatus(2, 'completed')"><i class="fas fa-check-double"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>2025-10-19<br><small>11:20 AM</small></td>
+                                <td>Rahul Verma</td>
+                                <td>rahul@example.com</td>
+                                <td>Wholesale Inquiry</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="btn small" onclick="viewMessage(3)"><i class="fas fa-eye"></i></button>
+                                    <button class="btn small secondary" onclick="updateMessageStatus(3, 'responded')"><i class="fas fa-reply"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>2025-10-18<br><small>2:45 PM</small></td>
+                                <td>Pooja Desai</td>
+                                <td>pooja@example.com</td>
+                                <td>Technical Support</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td>
+                                    <button class="btn small" onclick="viewMessage(4)"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Detail Modal -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Contact Message Details</h2>
+                <span class="close" onclick="closeMessageModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="message-details">
+                    <div class="detail-row">
+                        <strong>Date:</strong>
+                        <span>2025-10-21 at 9:15 AM</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Name:</strong>
+                        <span>Vikram Singh</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Email:</strong>
+                        <span>vikram@example.com</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Phone:</strong>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Subject:</strong>
+                        <span>Product Inquiry</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Message:</strong>
+                        <span>I'm interested in your Digital Pressure Gauges. Could you please provide more information about the specifications and pricing? Also, do you offer bulk discounts for orders of 10+ units?</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <strong>Status:</strong>
+                        <span class="status pending">Pending</span>
+                    </div>
+                </div>
+                
+                <div class="response-form">
+                    <h3>Send Response</h3>
+                    <div class="form-group">
+                        <label for="responseMessage">Your Response</label>
+                        <textarea id="responseMessage" rows="5" placeholder="Type your response here...">Thank you for your inquiry about our Digital Pressure Gauges. I'm happy to provide you with more information about the specifications and pricing. 
+
+For bulk orders of 10+ units, we do offer special pricing. I'll send you a detailed quotation shortly.
+
+Please let me know if you have any specific requirements or questions.</textarea>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn secondary" onclick="closeMessageModal()">Cancel</button>
+                    <button class="btn primary" onclick="sendMessageResponse(1)">Send Response</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sensokart Admin</h3>
+                    <p>Admin panel for managing the ecommerce platform</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="admin.html">Dashboard</a></li>
+                        <li><a href="admin-categories.html">Categories</a></li>
+                        <li><a href="admin-products.html">Products</a></li>
+                        <li><a href="admin-enquiries.html">Enquiries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sensokart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Modal functions
+        function viewMessage(messageId) {
+            // In a real implementation, this would fetch message details from a database
+            document.getElementById('messageModal').style.display = 'block';
+        }
+        
+        function closeMessageModal() {
+            document.getElementById('messageModal').style.display = 'none';
+        }
+        
+        function updateMessageStatus(messageId, status) {
+            // In a real implementation, this would update the status in a database
+            alert(`Message status updated to ${status}!`);
+            
+            // If we're viewing the message, close the modal
+            if (document.getElementById('messageModal').style.display === 'block') {
+                closeMessageModal();
+            }
+        }
+        
+        function sendMessageResponse(messageId) {
+            const response = document.getElementById('responseMessage').value;
+            if (!response.trim()) {
+                alert('Please enter a response message');
+                return;
+            }
+            
+            // In a real implementation, this would send the email and update the database
+            alert('Response sent successfully!');
+            closeMessageModal();
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('messageModal');
+            if (event.target == modal) {
+                closeMessageModal();
+            }
+        }
+    </script>
+</body>
+</html>

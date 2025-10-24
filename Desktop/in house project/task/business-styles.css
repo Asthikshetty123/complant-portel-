@@ -1,0 +1,78 @@
+/* Business-Specific Styles */
+/* Additional styles for different business templates */
+
+/* Electronics Template Styles */
+.business-electronics .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.business-electronics .btn.primary {
+    background: linear-gradient(120deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.business-electronics .btn.primary:hover {
+    background: linear-gradient(120deg, #5a6fd8 0%, #6a4190 100%);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Fashion Template Styles */
+.business-fashion .hero {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.business-fashion .btn.primary {
+    background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
+    box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+}
+
+.business-fashion .btn.primary:hover {
+    background: linear-gradient(120deg, #e083eb 0%, #e5475c 100%);
+    box-shadow: 0 6px 20px rgba(240, 147, 251, 0.4);
+}
+
+/* Grocery Template Styles */
+.business-grocery .hero {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.business-grocery .btn.primary {
+    background: linear-gradient(120deg, #4facfe 0%, #00f2fe 100%);
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+
+.business-grocery .btn.primary:hover {
+    background: linear-gradient(120deg, #3f9cfe 0%, #00e2ee 100%);
+    box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+}
+
+/* Dynamic Category Styles */
+.category-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Dynamic Service Styles */
+.service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.service-card i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover i {
+    transform: scale(1.1);
+}
