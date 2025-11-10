@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: complaint-portal-backend
+    env: node
+    buildCommand: npm install
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+    healthCheckPath: /health
+    # Uncomment and update these with your actual values after deployment
+    # envVars:
+    #   - key: MONGO_URI
+    #     value: mongodb+srv://username:password@cluster.example.com/database
+    #   - key: JWT_SECRET
+    #     value: your-super-secret-jwt-key
+    #   - key: ADMIN_EMAIL
+    #     value: admin@example.com
+    #   - key: ADMIN_PASSWORD
+    #     value: your-admin-password
